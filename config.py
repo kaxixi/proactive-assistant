@@ -14,6 +14,9 @@ ENABLE_EMAIL = os.environ.get("ENABLE_EMAIL", "true").lower() in ("true", "1", "
 # When false, memories are never expired, capped, or compacted, and the
 # Sunday memory check-in is skipped. /memoryreview still works on demand.
 MEMORY_CLEANUP = os.environ.get("MEMORY_CLEANUP", "true").lower() in ("true", "1", "yes")
+# True while the Google OAuth app is in "Testing" status, where refresh tokens
+# expire after 7 days. Set false once the app is published to production.
+GOOGLE_TOKEN_EXPIRES = os.environ.get("GOOGLE_TOKEN_EXPIRES", "true").lower() in ("true", "1", "yes")
 
 
 def get_anthropic_client():

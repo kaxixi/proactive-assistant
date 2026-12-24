@@ -19,7 +19,7 @@ from memory import (
     get_active_memories,
 )
 from bot import send_message
-from config import DIGEST_HOUR, DIGEST_MINUTE, ENABLE_EMAIL, CLAUDE_MODEL, MEMORY_CLEANUP
+from config import DIGEST_HOUR, DIGEST_MINUTE, ENABLE_EMAIL, CLAUDE_MODEL, MEMORY_CLEANUP, GOOGLE_TOKEN_EXPIRES
 from open_loops import (
     OpenLoop, get_open_loops, get_loop_thread_ids, get_all_loop_thread_ids, upsert_loops,
     loop_age_days,
@@ -784,9 +784,10 @@ async def run_daily_digest(local_now: datetime = None):
         digest_type, meetings = _get_digest_type_and_calendar(local_now)
         logger.info(f"Digest type: {digest_type} ({local_now.strftime('%A')}), {len(meetings)} meetings")
 
-        # Warn if Google OAuth refresh token is nearing its 7-day expiry (unverified app limit)
+        # Warn if Google OAuth refresh token is nearing its 7-day expiry
+        # (only applies while the OAuth app is in "Testing" status)
         from google_auth import token_age_days
-        age = token_age_days()
+        age = token_age_days() if GOOGLE_TOKEN_EXPIRES else None
         if age is not None and age >= 6:
             hours_left = max(0, int((7 - age) * 24))
             await send_message(
