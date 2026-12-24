@@ -152,7 +152,7 @@ A browser window will open asking you to authorize access. In calendar-only mode
 
 > **Switching modes later:** If you start with calendar-only and later enable email, delete `token.json` and re-run the auth command to get the additional Gmail permission.
 
-> **Token expiry (unverified apps):** Google revokes refresh tokens after 7 days for unverified OAuth apps. Claudette will send a Telegram warning starting on day 6 with the exact commands to refresh. To avoid the weekly cycle, publish the app: fill in the Branding page (app name, emails, home page and privacy policy links, authorized domain; skip the logo, which triggers verification), then click **Publish app** under Audience and sign in once more. You'll still see the "unverified app" warning when signing in, but tokens no longer expire weekly. Then set `GOOGLE_TOKEN_EXPIRES=false`. (A Google Workspace "Internal" app also works if available.)
+> **Token expiry (apps in "Testing" status):** Google revokes refresh tokens after 7 days while an OAuth app's publishing status is "Testing". Claudette will send a Telegram warning starting on day 6 with the exact commands to refresh. To avoid the weekly cycle, publish the app: fill in the Branding page (app name, emails, home page and privacy policy links (see `PRIVACY.md` for an example), authorized domain; skip the logo, which triggers verification), then click **Publish app** under Audience and sign in once more. You'll still see the "unverified app" warning when signing in, but tokens no longer expire weekly. Then set `GOOGLE_TOKEN_EXPIRES=false`. (A Google Workspace "Internal" app also works if available.)
 
 ### Step 6: Test locally
 
